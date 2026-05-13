@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LecInfo 🚨 | FUOYE Timetable & Alerts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white p-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <span>LecInfo</span> <span class="text-red-400">🚨</span>
+            </h1>
+            <div class="space-x-4 text-sm font-medium">
+                <a href="#alerts" class="hover:text-blue-300">Alerts</a>
+                <a href="#timetable" class="hover:text-blue-300">Timetable</a>
+                <a href="#lecturers" class="hover:text-blue-300">Availability</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Emergency Alert Banner -->
+    <div id="alerts" class="bg-red-100 border-l-4 border-red-500 p-4 m-4 rounded shadow-sm">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <i class="fas fa-exclamation-triangle text-red-500"></i>
+            </div>
+            <div class="ml-3">
+                <p class="text-sm text-red-700 font-bold">
+                    LIVE UPDATE: CSC 203 location changed from LTH to ETF2 (10:00 AM).
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <main class="container mx-auto p-4 space-y-8">
+        
+        <!-- Quick Stats/Status -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <h3 class="text-gray-500 text-sm uppercase">Current Session</h3>
+                <p class="text-xl font-bold text-gray-800">GST 112 @ LT1</p>
+                <span class="text-xs text-green-500 font-semibold">Ends in 25 mins</span>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <h3 class="text-gray-500 text-sm uppercase">Next Class</h3>
+                <p class="text-xl font-bold text-gray-800">MTH 201 @ ETF1</p>
+                <span class="text-xs text-blue-500 font-semibold">Starts at 12:00 PM</span>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <h3 class="text-gray-500 text-sm uppercase">Active Alerts</h3>
+                <p class="text-xl font-bold text-red-600">02 Changes Today</p>
+                <span class="text-xs text-gray-400">Last updated: 2 mins ago</span>
+            </div>
+        </section>
+
+        <!-- Official Timetable Section -->
+        <section id="timetable" class="bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="bg-blue-800 p-4 flex justify-between items-center text-white">
+                <h2 class="text-lg font-semibold italic">Official Timetable: Computer Science (200L)</h2>
+                <button class="bg-blue-600 hover:bg-blue-500 px-3 py-1 rounded text-xs">Update PDF</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-100 text-gray-600 text-sm uppercase">
+                        <tr>
+                            <th class="p-4 border-b">Time</th>
+                            <th class="p-4 border-b">Monday</th>
+                            <th class="p-4 border-b">Tuesday</th>
+                            <th class="p-4 border-b">Wednesday</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="p-4 border-b font-medium">08:00 - 10:00</td>
+                            <td class="p-4 border-b">CSC 201 (LTH)</td>
+                            <td class="p-4 border-b text-red-500 font-bold">CSC 203 (ETF2*)</td>
+                            <td class="p-4 border-b">---</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="p-4 border-b font-medium">10:00 - 12:00</td>
+                            <td class="p-4 border-b">---</td>
+                            <td class="p-4 border-b font-bold text-green-600">GST 112 (LT1)</td>
+                            <td class="p-4 border-b">MTH 205 (ETF1)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Lecturer Availability -->
+        <section id="lecturers" class="space-y-4">
+            <h2 class="text-xl font-bold text-gray-800">Lecturer Availability Status</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Lecturer Card -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border flex justify-between items-center">
+                    <div>
+                        <p class="font-bold">Dr. Adeosun</p>
+                        <p class="text-xs text-gray-500">HOD Office</p>
+                    </div>
+                    <span class="h-3 w-3 bg-green-500 rounded-full animate-pulse" title="Available"></span>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-sm border flex justify-between items-center opacity-70">
+                    <div>
+                        <p class="font-bold">Prof. Ibrahim</p>
+                        <p class="text-xs text-gray-500">In Lecture</p>
+                    </div>
+                    <span class="h-3 w-3 bg-red-500 rounded-full" title="Busy"></span>
+                </div>
+                <!-- Add more cards as needed -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mobile Navigation Bar (Bottom) -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-3 shadow-2xl">
+        <button class="flex flex-col items-center text-blue-900"><i class="fas fa-home"></i><span class="text-[10px]">Home</span></button>
+        <button class="flex flex-col items-center text-gray-400"><i class="fas fa-bell"></i><span class="text-[10px]">Alerts</span></button>
+        <button class="flex flex-col items-center text-gray-400"><i class="fas fa-user-tie"></i><span class="text-[10px]">Staff</span></button>
+        <button class="flex flex-col items-center text-gray-400"><i class="fas fa-cog"></i><span class="text-[10px]">Settings</span></button>
+    </div>
+
+</body>
+</html>
+
